@@ -1,0 +1,40 @@
+---
+export interface Props {
+  lang: 'es' | 'en';
+  brand: string;
+  brandItalic: string;
+  nav: { about: string; menu: string; reservations: string; gallery: string; contact: string };
+  currentPath: string;
+}
+const { lang, brand, brandItalic, nav, currentPath } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const altPrefix = isEn ? '' : '/en';
+---
+
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+    <a href={`${prefix}/`} class="font-display text-2xl font-semibold text-white nav-text-color transition-colors">
+      {brand} <span class="italic font-normal">{brandItalic}</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium nav-text-color transition-colors">
+      <a href={`${prefix}/#historia`} class="hover:opacity-70 transition-opacity">{nav.about}</a>
+      <a href={`${prefix}/#carta`} class="hover:opacity-70 transition-opacity">{nav.menu}</a>
+      <a href={`${prefix}/#reservar`} class="hover:opacity-70 transition-opacity">{nav.reservations}</a>
+      <a href={`${prefix}/#galeria`} class="hover:opacity-70 transition-opacity">{nav.gallery}</a>
+      <a href={`${prefix}/#contacto`} class="hover:opacity-70 transition-opacity">{nav.contact}</a>
+      <a href={isEn ? '/' : '/en/'} class="ml-4 px-3 py-1 border border-current rounded-full text-xs tracking-wider hover:bg-white hover:text-dark-slate transition-colors">
+        {isEn ? 'ES' : 'EN'}
+      </a>
+    </div>
+    <button id="mobile-menu-btn" class="md:hidden nav-text-color text-2xl" aria-label="Menu">☰</button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-cream px-6 py-4 space-y-3 text-sm font-medium text-dark-slate">
+    <a href={`${prefix}/#historia`} class="block">{nav.about}</a>
+    <a href={`${prefix}/#carta`} class="block">{nav.menu}</a>
+    <a href={`${prefix}/#reservar`} class="block">{nav.reservations}</a>
+    <a href={`${prefix}/#galeria`} class="block">{nav.gallery}</a>
+    <a href={`${prefix}/#contacto`} class="block">{nav.contact}</a>
+    <a href={isEn ? '/' : '/en/'} class="block pt-2 border-t border-sand">{isEn ? '← Español' : 'English →'}</a>
+  </div>
+</nav>

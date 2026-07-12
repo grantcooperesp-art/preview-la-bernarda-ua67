@@ -1,0 +1,46 @@
+---
+export interface MenuItem { name: string; description: string; price: string; }
+export interface MenuCategory { id: string; title: string; titleItalic: string; items: MenuItem[]; }
+
+export interface Props {
+  categories: MenuCategory[];
+  backgroundImage: string;
+}
+const { categories, backgroundImage } = Astro.props;
+---
+
+<section id="carta" class="py-24 md:py-32 bg-cream relative">
+  <div class="absolute inset-0 opacity-5" style={`background-image: url('${backgroundImage}'); background-size: cover; background-position: center;`}></div>
+  <div class="relative max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="uppercase tracking-[0.3em] text-xs text-ocean mb-4">Nuestra carta</p>
+      <h2 class="font-display text-4xl md:text-6xl font-medium">Sabores del mediterráneo.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
+      {categories.map((cat) => (
+        <div>
+          <h3 class="font-display text-3xl md:text-4xl mb-2 text-ocean">
+            {cat.title} <span class="italic">{cat.titleItalic}</span>
+          </h3>
+          <div class="w-12 h-px bg-gold mb-6"></div>
+          <div>
+            {cat.items.map((item) => (
+              <div class="menu-item">
+                <div class="flex-1 pr-4">
+                  <p class="font-medium text-dark-slate">{item.name}</p>
+                  <p class="text-sm text-dark-slate/60 italic">{item.description}</p>
+                </div>
+                <span class="menu-price whitespace-nowrap">{item.price}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="text-center text-sm text-dark-slate/60 mt-16">
+      Carta de temporada. Algunos productos pueden variar según disponibilidad del mercado. Consulte alérgenos a nuestro equipo.
+    </p>
+  </div>
+</section>

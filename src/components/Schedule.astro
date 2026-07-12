@@ -1,0 +1,28 @@
+---
+export interface Props {
+  headline: string;
+  eyebrow?: string;
+  rows: { day: string; time: string; note: string; highlight?: boolean }[];
+  footer: string;
+}
+const { headline, eyebrow = 'Horario', rows, footer } = Astro.props;
+---
+
+<section id="horario" class="py-24 md:py-32 bg-sand/30">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="uppercase tracking-[0.3em] text-xs text-ocean mb-4">{eyebrow}</p>
+      <h2 class="font-display text-4xl md:text-6xl font-medium">{headline}</h2>
+    </div>
+    <div class="divide-y divide-ocean/20 border-t border-b border-ocean/20">
+      {rows.map((r) => (
+        <div class={`grid grid-cols-[1fr_2fr_2fr] items-center py-4 text-sm${r.highlight ? ' bg-ocean/5' : ''}`}>
+          <div class={`font-medium ${r.highlight ? 'text-ocean' : 'text-dark-slate'}`}>{r.day}</div>
+          <div class={r.highlight ? 'text-ocean font-medium' : 'text-dark-slate/70'}>{r.time}</div>
+          <div class={r.highlight ? 'text-ocean' : 'text-dark-slate/60'}>{r.note}</div>
+        </div>
+      ))}
+    </div>
+    <p class="text-center text-sm text-dark-slate/60 mt-8">{footer}</p>
+  </div>
+</section>

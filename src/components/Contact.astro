@@ -1,0 +1,67 @@
+---
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  headlineItalic: string;
+  subheadline: string;
+  whatsapp: { label: string; value: string; href: string } | null;
+  phone: { label: string; value: string; href: string } | null;
+  email: { label: string; value: string; href: string };
+  instagram: { label: string; value: string; href: string } | null;
+  address: string;
+  map: { bbox: string; marker: string; title: string };
+}
+const { eyebrow, headline, headlineItalic, subheadline, whatsapp, phone, email, instagram, address, map } = Astro.props;
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(map.bbox)}&layer=mapnik&marker=${encodeURIComponent(map.marker)}`;
+---
+
+<section id="contacto" class="py-24 md:py-32 bg-dark-slate text-cream">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <p class="uppercase tracking-[0.3em] text-xs text-gold mb-5">{eyebrow}</p>
+      <h2 class="font-display text-4xl md:text-6xl font-medium mb-6">{headline}<br /><span class="italic">{headlineItalic}</span></h2>
+      <p class="text-lg text-cream/80 max-w-xl mx-auto">{subheadline}</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div class="space-y-8">
+        {whatsapp && (
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-gold mb-2">{whatsapp.label}</p>
+            <a href={whatsapp.href} class="font-display text-2xl md:text-3xl hover:text-gold transition-colors">{whatsapp.value}</a>
+          </div>
+        )}
+        {phone && (
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-gold mb-2">{phone.label}</p>
+            <a href={phone.href} class="font-display text-2xl md:text-3xl hover:text-gold transition-colors">{phone.value}</a>
+          </div>
+        )}
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-gold mb-2">{email.label}</p>
+          <a href={email.href} class="font-display text-2xl md:text-3xl hover:text-gold transition-colors">{email.value}</a>
+        </div>
+        {instagram && (
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-gold mb-2">{instagram.label}</p>
+            <a href={instagram.href} target="_blank" rel="noopener" class="font-display text-2xl md:text-3xl hover:text-gold transition-colors">{instagram.value}</a>
+          </div>
+        )}
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-gold mb-2">Dirección</p>
+          <p class="text-lg text-cream/90">{address}</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow-2xl">
+        <iframe
+          src={mapSrc}
+          width="100%"
+          height="500"
+          style="border:0;"
+          loading="lazy"
+          title={map.title}
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

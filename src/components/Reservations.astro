@@ -1,0 +1,146 @@
+---
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  headlineItalic: string;
+  subheadline: string;
+  fields: {
+    date: string;
+    time: string;
+    party: string;
+    name: string;
+    email: string;
+    phone: string;
+    notes: string;
+    submit: string;
+  };
+  whatsappCta: string;
+  backgroundImage: string;
+  whatsappNumber?: string | null;
+  brandName: string;
+  bookingGreeting?: string;
+  bookingNotesHint?: string;
+}
+const {
+  eyebrow, headline, headlineItalic, subheadline, fields, whatsappCta, backgroundImage,
+  whatsappNumber = '', brandName, bookingGreeting, bookingNotesHint,
+} = Astro.props;
+const waDigits = whatsappNumber ? whatsappNumber.replace(/[^\d]/g, '') : '';
+const greeting = bookingGreeting || `Hola ${brandName}! Quisiera reservar:`;
+---
+
+<section id="reservar" class="parallax-section" style={`background-image: url('${backgroundImage}')`}>
+  <div class="parallax-overlay" style="background: linear-gradient(180deg, rgba(15,47,54,0.85) 0%, rgba(15,47,54,0.95) 100%);"></div>
+  <div class="parallax-content max-w-5xl mx-auto px-6 w-full py-20">
+    <div class="text-center mb-12">
+      <p class="uppercase tracking-[0.3em] text-xs text-sand mb-5">{eyebrow}</p>
+      <h2 class="font-display text-4xl md:text-6xl font-medium mb-6">{headline}<br /><span class="italic">{headlineItalic}</span></h2>
+      <p class="text-lg text-cream/80 max-w-xl mx-auto">{subheadline}</p>
+    </div>
+
+    <form id="reservation-form" class="bg-cream/95 text-dark-slate rounded-lg shadow-2xl p-8 md:p-12 max-w-3xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-medium mb-2 text-dark-slate">{fields.date}</label>
+          <input type="date" name="date" required class="w-full px-4 py-3 bg-white border border-sand focus:outline-none focus:border-ocean transition-colors" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-dark-slate">{fields.time}</label>
+          <select name="time" required class="w-full px-4 py-3 bg-white border border-sand focus:outline-none focus:border-ocean transition-colors">
+            <option value="">—</option>
+            <option value="13:00">13:00</option>
+            <option value="13:30">13:30</option>
+            <option value="14:00">14:00</option>
+            <option value="14:30">14:30</option>
+            <option value="15:00">15:00</option>
+            <option value="19:30">19:30</option>
+            <option value="20:00">20:00</option>
+            <option value="20:30">20:30</option>
+            <option value="21:00">21:00</option>
+            <option value="21:30">21:30</option>
+            <option value="22:00">22:00</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-dark-slate">{fields.party}</label>
+          <select name="party" required class="w-full px-4 py-3 bg-white border border-sand focus:outline-none focus:border-ocean transition-colors">
+            <option value="">—</option>
+            {[1,2,3,4,5,6,7,8].map((n) => <option value={n}>{n}</option>)}
+            <option value="8+">8+ (consultar)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-dark-slate">{fields.name}</label>
+          <input type="text" name="name" required class="w-full px-4 py-3 bg-white border border-sand focus:outline-none focus:border-ocean transition-colors" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-dark-slate">{fields.email}</label>
+          <input type="email" name="email" class="w-full px-4 py-3 bg-white border border-sand focus:outline-none focus:border-ocean transition-colors" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-dark-slate">{fields.phone}</label>
+          <input type="tel" name="phone" required class="w-full px-4 py-3 bg-white border border-sand focus:outline-none focus:border-ocean transition-colors" />
+        </div>
+      </div>
+      <div class="mt-5">
+        <label class="block text-sm font-medium mb-2 text-dark-slate">{fields.notes}</label>
+        <textarea name="notes" rows="3" class="w-full px-4 py-3 bg-white border border-sand focus:outline-none focus:border-ocean transition-colors"></textarea>
+      </div>
+      <button type="submit" class="mt-6 w-full py-4 bg-ocean text-cream rounded-full font-medium hover:bg-ocean-dark transition-colors">
+        {fields.submit}
+      </button>
+      <p class="text-xs text-dark-slate/50 text-center mt-3">
+        {bookingNotesHint || 'Tu reserva abrirá WhatsApp con los datos pre-cumplimentados para confirmar al instante.'}
+      </p>
+    </form>
+
+    <div class="text-center mt-8">
+      {waDigits && (
+        <a id="reservation-whatsapp" href={`https://wa.me/${waDigits}`} class="inline-flex items-center gap-2 text-cream/80 hover:text-gold transition-colors text-sm">
+          <span>💬</span>
+          <span>{whatsappCta}</span>
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ waDigits, greeting }}>
+  (function() {
+    const form = document.getElementById('reservation-form');
+    const waBtn = document.getElementById('reservation-whatsapp');
+    function buildMsg() {
+      if (!form) return '';
+      const fd = new FormData(form);
+      const date = fd.get('date') || '';
+      const time = fd.get('time') || '';
+      const party = fd.get('party') || '';
+      const name = fd.get('name') || '';
+      const phone = fd.get('phone') || '';
+      const notes = fd.get('notes') || '';
+      return greeting + '\n\n' +
+        'Fecha: ' + date + '\n' +
+        'Hora: ' + time + '\n' +
+        'Personas: ' + party + '\n' +
+        'Nombre: ' + name + '\n' +
+        'Teléfono: ' + phone +
+        (notes ? '\nNotas: ' + notes : '');
+    }
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const msg = buildMsg();
+        const wa = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg);
+        window.open(wa, '_blank');
+      });
+    }
+    if (waBtn) {
+      waBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const msg = buildMsg() || greeting;
+        const wa = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg);
+        window.open(wa, '_blank');
+      });
+    }
+  })();
+</script>
